@@ -1,17 +1,10 @@
-# Edge-Based Underwater Enhancement and Detection
-**B.Tech 7th Semester Project** Department of Computer Science & Engineering, NIT Agartala
 
-### Team Members
-- **Ayushman Dhar** (23UCS087)
-- **Rahul Das** (23UCS088)
-- **Prayag Das** (23UCS078)
-- **Arup Debnath** (23UCS144)
 
 <p align="center">
   <img src="web/img/logo.png" width="140" alt="Project Logo">
 </p>
 
-Edge-Based Underwater Enhancement and Detection is a real-time edge computing pipeline designed to detect underwater objects, marine debris, and aquatic life from live camera feeds and video recordings. It combines a SIMD-accelerated Rust optical restoration engine with dual edge neural detectors YOLO26 Nano and YOLOv8 Nano to clean up color-distorted underwater footage and detect submerged targets in real time.
+Autonomous Underwater Enhancement and Detection is a real-time edge computing pipeline designed to detect underwater objects, marine debris, and aquatic life from live camera feeds and video recordings. It combines a SIMD-accelerated Rust optical restoration engine with dual edge neural detectors YOLO26 Nano and YOLOv8 Nano to clean up color-distorted underwater footage and detect submerged targets in real time.
 
 ---
 
