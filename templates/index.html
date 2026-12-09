@@ -1,275 +1,612 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edge-Based Underwater Enhancement & Detection</title>
-    <link rel="icon" type="image/png" href="/favicon.ico">
-    <link rel="stylesheet" href="/web/css/dashboard.css?v=2.3">
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Underwater Image Enhancement & Detection Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/web/css/style.css">
 </head>
 <body>
-    <div class="app-container">
-        <header class="app-header">
-            <div class="brand-group">
-                <img src="/web/img/logo.png" alt="Underwater Sensor Buoy Logo" class="brand-logo">
-                <div class="brand-titles">
-                    <h1 class="brand-heading">Edge-Based Underwater <i>Enhancement & Detection</i></h1>
-                </div>
-            </div>
 
-            <div class="header-status">
-                <div class="status-indicator">
-                    <span class="live-pulse"></span>
-                    <span class="status-label">LIVE EDGE STREAM</span>
-                </div>
-            </div>
-        </header>
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 9c2-3 4-3 6 0s4 3 6 0 4-3 6 0M2 15c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M22 8l-6 4 6 4z"/></symbol>
+  <symbol id="i-live" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19 5a10 10 0 0 1 0 14M5 19A10 10 0 0 1 5 5"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-arrows" viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></symbol>
+</svg>
 
-        <main class="main-layout theater-mode" id="main-layout">
-            <section class="viewport-card">
-                <div class="video-frame">
-                    <img id="live-stream" src="/video_feed" alt="Real-time Underwater Edge Feed">
-                </div>
-                <div class="stream-telemetry-bar">
-                    <div class="telemetry-pill">
-                        <span class="telemetry-tag">FRAME RATE</span>
-                        <div class="telemetry-digit">
-                            <span id="live-fps">--</span>
-                            <span class="telemetry-unit">FPS</span>
-                        </div>
-                    </div>
+<main class="page">
 
-                    <div class="telemetry-divider"></div>
-
-                    <div class="telemetry-pill">
-                        <span class="telemetry-tag">OPTICAL RESTORATION</span>
-                        <div class="telemetry-digit">
-                            <span id="live-enh">--</span>
-                            <span class="telemetry-unit">ms</span>
-                        </div>
-                    </div>
-
-                    <div class="telemetry-divider"></div>
-
-                    <div class="telemetry-pill">
-                        <span class="telemetry-tag" id="detection-tag">YOLO INFERENCE</span>
-                        <div class="telemetry-digit">
-                            <span id="live-yolo">--</span>
-                            <span class="telemetry-unit">ms</span>
-                        </div>
-                    </div>
-
-                    <div class="telemetry-actions">
-                        <button id="btn-theater" class="theater-toggle-btn active" title="Toggle Standard/Sidebar View">
-                            <span class="theater-icon">⤢</span>
-                            <span class="theater-text">Compact View</span>
-                        </button>
-                    </div>
-                </div>
-            </section>
-
-            <aside class="sidebar-layout">
-                <section class="panel-card">
-                    <div class="panel-header">
-                        <span class="section-tag">REAL-TIME CENSUS</span>
-                        <h2 class="panel-title">Detected <i>Entities</i></h2>
-                    </div>
-
-                    <div class="census-grid">
-                        <div class="census-tile tile-trash">
-                            <div class="tile-header">
-                                <span class="tile-category">MARINE DEBRIS</span>
-                                <span class="tile-dot"></span>
-                            </div>
-                            <div class="tile-body">
-                                <span id="count-trash" class="tile-count">0</span>
-                                <span class="tile-sub">Objects Flagged</span>
-                            </div>
-                        </div>
-                        <div class="census-tile tile-bio">
-                            <div class="tile-header">
-                                <span class="tile-category">MARINE LIFE</span>
-                                <span class="tile-dot"></span>
-                            </div>
-                            <div class="tile-body">
-                                <span id="count-bio" class="tile-count">0</span>
-                                <span class="tile-sub">Fauna & Flora</span>
-                            </div>
-                        </div>
-                        <div class="census-tile tile-gear">
-                            <div class="tile-header">
-                                <span class="tile-category">SUBMERSIBLE GEAR</span>
-                                <span class="tile-dot"></span>
-                            </div>
-                            <div class="tile-body">
-                                <span id="count-gear" class="tile-count">0</span>
-                                <span class="tile-sub">Tether / Hardware / Gear</span>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="panel-card">
-                    <div class="panel-header">
-                        <span class="section-tag">FEED SOURCE</span>
-                        <h2 class="panel-title">Video <i>Input</i></h2>
-                    </div>
-
-                    <div class="source-group">
-                        <div class="source-status-badge">
-                            Active Source: <b id="current-source-label">--</b>
-                        </div>
-
-                        <div class="source-actions-row">
-                            <select id="video-select" class="editorial-select">
-                                <option value="">Loading videos...</option>
-                            </select>
-                            <button type="button" id="btn-load-video" class="btn-editorial-sm">Load</button>
-                        </div>
-
-                        <button type="button" id="btn-switch-camera" class="btn-camera-switch">
-                            Switch to Live Camera (/dev/video0)
-                        </button>
-
-                        <input type="file" id="video-file-input" accept="video/mp4,video/avi,video/mov,video/mkv" style="display:none">
-                        <div class="upload-drop-area" id="upload-drop-zone">
-                            <span class="upload-title">Upload Video Clip</span>
-                            <span class="upload-subtitle">Drag and drop MP4 or click to select</span>
-                        </div>
-                        <div id="upload-status" class="upload-status-text"></div>
-                    </div>
-                </section>
-
-                <section class="panel-card">
-                    <div class="panel-header">
-                        <span class="section-tag">PIPELINE MODES</span>
-                        <h2 class="panel-title">Display & <i>Models</i></h2>
-                    </div>
-
-                    <div class="switch-list">
-                        <div class="switch-row" id="model-select-row">
-                            <div class="switch-info">
-                                <span class="switch-title">Active AI Model</span>
-                                <span class="switch-desc">YOLO26 Nano vs YOLOv8 Nano</span>
-                            </div>
-                            <div class="segmented-control">
-                                <button type="button" class="seg-btn active" id="btn-model-yolo26">YOLO26 Nano</button>
-                                <button type="button" class="seg-btn" id="btn-model-yolo8">YOLOv8 Nano</button>
-                            </div>
-                        </div>
-
-                        <div class="switch-row">
-                            <div class="switch-info">
-                                <span class="switch-title">Split Presentation</span>
-                                <span class="switch-desc">Compare raw intake vs enhanced feed</span>
-                            </div>
-                            <label class="clean-switch">
-                                <input type="checkbox" id="toggle-sbs" checked>
-                                <span class="switch-slider"></span>
-                            </label>
-                        </div>
-                        <div class="switch-row" id="orientation-row">
-                            <div class="switch-info">
-                                <span class="switch-title">Split Format</span>
-                                <span class="switch-desc">Wide side-by-side vs tall stacked</span>
-                            </div>
-                            <div class="segmented-control">
-                                <button type="button" class="seg-btn active" id="btn-orient-h">Wide</button>
-                                <button type="button" class="seg-btn" id="btn-orient-v">Stacked</button>
-                            </div>
-                        </div>
-
-                        <div class="switch-row">
-                            <div class="switch-info">
-                                <span class="switch-title">Optical Restoration</span>
-                                <span class="switch-desc">Red-light recovery & turbidity equalization</span>
-                            </div>
-                            <label class="clean-switch">
-                                <input type="checkbox" id="toggle-enh" checked>
-                                <span class="switch-slider"></span>
-                            </label>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="panel-card">
-                    <div class="panel-header">
-                        <span class="section-tag">CALIBRATION</span>
-                        <h2 class="panel-title">Tuning <i>Parameters</i></h2>
-                    </div>
-
-                    <div class="sliders-list">
-                        <div class="slider-item">
-                            <div class="slider-label-row">
-                                <span class="slider-name">Detection Confidence</span>
-                                <span id="conf-val" class="slider-badge">0.25</span>
-                            </div>
-                            <input type="range" id="conf-slider" min="0.05" max="0.80" step="0.05" value="0.25" class="editorial-slider">
-                        </div>
-                        <div class="slider-item">
-                            <div class="slider-label-row">
-                                <span class="slider-name">Red Attenuation Gain</span>
-                                <span id="red-val" class="slider-badge">1.25x</span>
-                            </div>
-                            <input type="range" id="red-slider" min="0.8" max="2.5" step="0.05" value="1.25" class="editorial-slider">
-                        </div>
-                        <div class="slider-item">
-                            <div class="slider-label-row">
-                                <span class="slider-name">Contrast Clip Limit</span>
-                                <span id="clahe-val" class="slider-badge">2.0</span>
-                            </div>
-                            <input type="range" id="clahe-slider" min="1.0" max="4.0" step="0.2" value="2.0" class="editorial-slider">
-                        </div>
-                    </div>
-                </section>
-
-                <section class="panel-card">
-                    <div class="panel-header">
-                        <span class="section-tag">EDGE HARDWARE</span>
-                        <h2 class="panel-title">Raspberry Pi 5 <i>CLI</i></h2>
-                    </div>
-
-                    <div class="pi-helper-group">
-                        <div class="pi-config-grid">
-                            <div class="pi-config-item">
-                                <span class="pi-config-label">Camera Node</span>
-                                <select id="pi-camera-input" class="editorial-select">
-                                    <option value="/dev/video0" selected>/dev/video0</option>
-                                    <option value="0">0 (Index)</option>
-                                    <option value="/dev/video2">/dev/video2</option>
-                                    <option value="videos/test.mp4">videos/test.mp4</option>
-                                </select>
-                            </div>
-                            <div class="pi-config-item">
-                                <span class="pi-config-label">Model Weights</span>
-                                <select id="pi-model-input" class="editorial-select">
-                                    <option value="yolo26n.pt" selected>yolo26n.pt (YOLO26 Nano)</option>
-                                    <option value="yolov8n.pt">yolov8n.pt (YOLOv8 Nano)</option>
-                                    <option value="edge_model.pt">edge_model.pt</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="terminal-box">
-                            <code class="terminal-code" id="pi-cmd-display">python3 main.py --video /dev/video0 --model yolo26n.pt --port 8000</code>
-                            <button type="button" class="btn-copy-code" id="btn-copy-pi-cmd">Copy</button>
-                        </div>
-
-                        <div class="pi-quick-notes">
-                            <span>• Check cameras on Pi: <code>v4l2-ctl --list-devices</code></span>
-                            <span>• Run headless or on boot: <code>python3 main.py &amp;</code></span>
-                            <span>• Remote browser access: <code>http://&lt;PI_IP&gt;:8000</code></span>
-                        </div>
-                    </div>
-                </section>
-            </aside>
-        </main>
+  <!-- Header -->
+  <header class="header">
+    <span class="logo"><svg class="ic ic-lg"><use href="#i-wave"/></svg></span>
+    <div class="header-text">
+      <div class="title-row">
+        <h1>Underwater Image Enhancement &amp; Detection</h1>
+        <span class="badge">Dashboard</span>
+      </div>
+      <p class="muted">Upload or stream underwater footage, enhance it, then detect marine objects.</p>
     </div>
+    <span class="status-pill">
+    <i class="dot"></i>
+    <span id="backendStatus">Connecting...</span>
+</span>
+  </header>
 
-    <script src="/web/js/dashboard.js?v=2.3"></script>
+  <!-- Alert -->
+  <div class="alert" id="alert" role="alert" hidden>
+    <svg class="ic ic-lg"><use href="#i-alert"/></svg>
+    <strong>Alert</strong>
+    <span class="muted" id="alertMessage">No objects detected in the current frame.</span>
+    <span class="spacer"></span>
+    <button class="btn btn-secondary" id="alertView" type="button">View detection</button>
+    <button class="link-btn" id="alertDismiss" type="button">Dismiss</button>
+  </div>
+
+  <!-- Summary stats -->
+  <section class="stats" aria-label="Summary">
+    <div class="stat"><span class="tile tile-aqua"><svg class="ic ic-lg"><use href="#i-search"/></svg></span><div><p class="label">Objects detected</p><p class="value" id="statObjects">--</p><p class="delta">Current frame</p></div></div>
+    <div class="stat"><span class="tile tile-aqua"><svg class="ic ic-lg"><use href="#i-sparkle"/></svg></span><div><p class="label">Enhancement time</p><p class="value" id="statEnhanced">--</p><p class="delta">Per frame</p></div></div>
+    <div class="stat"><span class="tile tile-aqua"><svg class="ic ic-lg"><use href="#i-clock"/></svg></span><div><p class="label">Processing time</p><p class="value" id="statProcessing">--</p><p class="delta">Enhancement + YOLO</p></div></div>
+    <div class="stat"><span class="tile tile-aqua"><svg class="ic ic-lg"><use href="#i-live"/></svg></span><div><p class="value" id="statFps">-- FPS</p><p class="delta" id="statLatency">Waiting for data</p></div></div>
+  </section>
+
+  <!-- 1 · Input source -->
+  <section aria-labelledby="h-input">
+    <div class="section-head"><h2 id="h-input">1 · Input source</h2><p class="muted small">Choose an offline photo, an offline video, or the live underwater stream.</p></div>
+    <div class="grid grid-3">
+
+      <article class="card">
+        <header class="card-head"><span class="tile"><svg class="ic"><use href="#i-image"/></svg></span><h3>Offline photo</h3></header>
+        <div class="preview"><img id="photoImg" src="/web/img/reef.png" alt="Underwater photo preview"><span class="caption" id="photoCaption">Sample preview</span></div>
+        <div class="pills" id="photoInfo"><span class="pill">No photo selected</span></div>
+        <div><p class="hint">Upload option</p>
+          <div class="actions"><input id="photoInput" class="sr-only" type="file" accept="image/*"><label class="btn btn-primary" for="photoInput">Upload photo</label></div></div>
+      </article>
+
+      <article class="card">
+        <header class="card-head"><span class="tile"><svg class="ic"><use href="#i-video"/></svg></span><h3>Offline video</h3></header>
+        <div class="preview" id="videoPreview">
+          <video id="videoEl" poster="/web/img/rov.png" playsinline></video>
+          <button class="play" id="videoPlay" type="button" aria-label="Play video"><svg class="ic ic-lg"><use href="#i-play"/></svg></button>
+          <span class="caption" id="videoCaption">Sample preview</span>
+        </div>
+        <div class="pills" id="videoInfo"><span class="pill">No video selected</span></div>
+        <div><p class="hint">Upload option</p>
+          <div class="actions"><input id="videoInput" class="sr-only" type="file" accept="video/*"><label class="btn btn-primary" for="videoInput">Upload video</label></div></div>
+      </article>
+
+      <article class="card">
+        <header class="card-head"><span class="tile"><svg class="ic"><use href="#i-live"/></svg></span><h3>Live underwater stream</h3><span class="spacer"></span><span class="live-badge" id="streamMode"><i></i>STREAM</span></header>
+        <div class="preview stream-preview"><img id="liveImg" class="stream-unavailable" alt="Live underwater camera feed"> src="assets/rov.png" alt="Live underwater camera feed"><span class="caption">Real-time processed video</span></div>
+        <div class="pills"><span class="pill"><i class="dot" id="streamStatusDot" style="background-color: #94a3b8"></i><span id="streamStatus">Connecting...</span></span><span class="pill" id="pillFps">-- FPS</span><span class="pill" id="pillLatency">-- ms</span><span class="pill" id="processingDevice">Device: --</span></div>
+        <div class="source-settings">
+
+            <p class="hint">Select video source</p>
+
+            <div class="actions">
+
+                <select id="sourceSelect">
+                    <option value="">Loading sources...</option>
+                </select>
+
+                <button
+                    class="btn btn-primary"
+                    id="switchSourceBtn"
+                    type="button">
+                    Switch source
+                </button>
+
+                <button
+                    class="btn btn-secondary"
+                    id="refreshSourcesBtn"
+                    type="button">
+                    Refresh
+                </button>
+
+            </div>
+
+            <p class="muted small" id="activeSource">
+                Active source: Loading...
+            </p>
+
+        </div>
+        <div><p class="hint">Options</p>
+          <div class="actions"><button class="btn btn-secondary" id="captureBtn" type="button">Capture image &amp; save</button><button class="btn btn-record" id="recordBtn" type="button">Record video &amp; save</button></div></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 2 · Enhance & detect -->
+  <section aria-labelledby="h-process">
+    <div class="section-head"><h2 id="h-process">2 · Enhance &amp; detect</h2><p class="muted small">Pick a model for each step. Results show here and are saved to the database.</p></div>
+    <div class="grid grid-2">
+
+      <article class="card">
+        <header class="card-head"><span class="tile"><svg class="ic"><use href="#i-sparkle"/></svg></span><h3>Image enhancement</h3></header>
+        <fieldset class="models"><legend>Model (options)</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="enh" value="CLAHE" checked><span>CLAHE</span></label>
+            <label class="chip"><input type="radio" name="enh" value="CNN" disabled><span>CNN</span></label>
+            <label class="chip"><input type="radio" name="enh" value="RNN" disabled><span>RNN</span></label>
+          </div>
+        </fieldset>
+
+        <!-- Backend enhancement settings -->
+
+        <div class="enhancement-settings">
+
+            <h3>Enhancement settings</h3>
+
+            <div class="setting-row">
+                <div>
+                    <label for="enhancementToggle">
+                        Image enhancement
+                    </label>
+                    <p class="setting-description">
+                        Enable underwater image restoration
+                    </p>
+                </div>
+
+                <label class="toggle-switch">
+                    <input type="checkbox" id="enhancementToggle" checked>
+                    <span class="toggle-track"></span>
+                </label>
+            </div>
+
+            <div class="setting-control">
+
+                <div class="setting-row">
+                    <label for="redGain">Red gain</label>
+                    <span id="redGainValue">1.25</span>
+                </div>
+
+                <input type="range"
+                      id="redGain"
+                      min="0.8"
+                      max="2.5"
+                      step="0.05"
+                      value="1.25">
+
+                <div class="range-labels">
+                    <span>0.8</span>
+                    <span>2.5</span>
+                </div>
+
+            </div>
+
+            <div class="setting-control">
+
+                <div class="setting-row">
+                    <label for="clipLimit">CLAHE clip limit</label>
+                    <span id="clipLimitValue">2.0</span>
+                </div>
+
+                <input type="range"
+                      id="clipLimit"
+                      min="1"
+                      max="4"
+                      step="0.1"
+                      value="2">
+
+                <div class="range-labels">
+                    <span>1.0</span>
+                    <span>4.0</span>
+                </div>
+
+            </div>
+
+            <div class="setting-row">
+                <label for="comparisonToggle">
+                    Original vs. enhanced
+                </label>
+
+                <label class="toggle-switch">
+                    <input type="checkbox" id="comparisonToggle" checked>
+                    <span class="toggle-track"></span>
+                </label>
+            </div>
+
+            <div class="setting-control">
+
+                <label for="splitOrientation">
+                    Comparison orientation
+                </label>
+
+                <select id="splitOrientation">
+                    <option value="horizontal">Horizontal</option>
+                    <option value="vertical">Vertical</option>
+                </select>
+
+            </div>
+
+            <button class="btn btn-secondary" id="resetEnhancementBtn" type="button">
+                Reset to defaults
+            </button>
+
+        </div>
+
+        <div class="compare" id="compare">
+          <img class="compare-before" id="beforeImg" src="/web/img/reef.png" alt="Original image preview">
+          <div class="compare-after"><img id="afterImg" src="/web/img/reef.png" alt="Enhanced image preview"></div>
+          <span class="divider"></span>
+          <div class="handle" id="handle" role="slider" tabindex="0" aria-label="Compare original and enhanced" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg class="ic"><use href="#i-arrows"/></svg></div>
+          <span class="tag tag-tl">Original</span><span class="tag tag-tr">Enhanced</span><span class="tag tag-bl">Image after enhancement</span>
+        </div>
+
+        <div>
+          <div class="row-between"><h4>Quality metrics</h4><span class="muted small">Enhanced vs. original</span></div>
+          <div class="metrics" id="metrics">
+
+            <div class="metric">
+
+                <p class="label">UIQM</p>
+
+                <p class="value" data-m="0">--</p>
+
+                <p class="delta">Not calculated</p>
+
+            </div>
+
+            <div class="metric">
+
+                <p class="label">UCIQE</p>
+
+                <p class="value" data-m="1">--</p>
+
+                <p class="delta">Not calculated</p>
+
+            </div>
+
+            <div class="metric">
+
+                <p class="label">PSNR</p>
+
+                <p class="value" data-m="2">--</p>
+
+                <p class="delta">Not calculated</p>
+
+            </div>
+
+            <div class="metric">
+
+                <p class="label">SSIM</p>
+
+                <p class="value" data-m="3">--</p>
+
+                <p class="delta">Not calculated</p>
+
+            </div>
+
+        </div>
+        </div>
+        <div class="actions"><button class="btn btn-primary" id="enhanceBtn" type="button">Enhance image</button><button class="btn btn-secondary" id="compareBtn" type="button" disabled title="Additional enhancement models are not implemented">Compare models</button><button class="btn btn-secondary" id="saveBtn" type="button">Save result</button></div>
+      </article>
+
+      <article class="card" id="detectCard">
+
+      <header class="card-head">
+          <span class="tile">
+              <svg class="ic">
+                  <use href="#i-search"/>
+              </svg>
+          </span>
+          <h3>Object detection</h3>
+      </header>
+
+      <fieldset class="models">
+          <legend>Available model</legend>
+
+          <div class="chips">
+              <label class="chip">
+                  <input type="radio"
+                        name="det"
+                        value="YOLOv8n"
+                        checked>
+                  <span>YOLOv8n</span>
+              </label>
+          </div>
+      </fieldset>
+
+      <div class="settings">
+
+          <h4>Detection settings</h4>
+
+          <div class="sliders">
+
+              <label class="slider">
+
+                  <span class="row-between">
+                      <span class="label">
+                          Confidence threshold
+                      </span>
+
+                      <output id="confOut">0.25</output>
+                  </span>
+
+                  <input type="range"
+                        id="conf"
+                        min="0.05"
+                        max="0.95"
+                        step="0.01"
+                        value="0.25">
+
+              </label>
+
+          </div>
+
+          <div class="detection-details">
+
+              <div class="row-between">
+                  <span>Active model</span>
+                  <strong id="activeDetectionModel">
+                      Loading...
+                  </strong>
+              </div>
+
+              <div class="row-between">
+                  <span>Inference time</span>
+                  <strong id="detectionLatency">-- ms</strong>
+              </div>
+
+              <div class="row-between">
+                  <span>Processing device</span>
+                  <strong id="detectionDevice">--</strong>
+              </div>
+
+          </div>
+
+      </div>
+
+      <div class="detect" id="detect">
+
+          <canvas
+              id="detectionStream"
+              class="stream-unavailable"
+              role="img"
+              aria-label="Live object detection">
+          </canvas>
+
+          <span class="tag tag-bl">
+              Live detection results
+          </span>
+
+      </div>
+
+      <div>
+
+          <div class="row-between">
+              <h4>Detected objects</h4>
+              <span class="muted small">Current frame</span>
+          </div>
+
+          <div class="detection-counts">
+
+              <div class="metric">
+                  <p class="label">Trash</p>
+                  <p class="value" id="trashCount">--</p>
+              </div>
+
+              <div class="metric">
+                  <p class="label">Bio</p>
+                  <p class="value" id="bioCount">--</p>
+              </div>
+
+              <div class="metric">
+                  <p class="label">Submersible gear</p>
+                  <p class="value" id="gearCount">--</p>
+              </div>
+
+          </div>
+
+      </div>
+
+      <div class="table-wrap">
+
+          <table class="table">
+
+              <thead>
+                  <tr>
+                      <th>Object category</th>
+                      <th>Count</th>
+                      <th>Status</th>
+                  </tr>
+              </thead>
+
+              <tbody id="detectBody">
+                  <tr>
+                      <td colspan="3">
+                          Waiting for detection results...
+                      </td>
+                  </tr>
+              </tbody>
+
+          </table>
+
+      </div>
+
+  </article>
+    </div>
+  </section>
+
+  <!-- 3 · How it works -->
+  <section aria-labelledby="h-how">
+    <div class="section-head"><h2 id="h-how">3 · How it works</h2><p class="muted small">A short GIF / video walks through how the dashboard processes your footage.</p></div>
+    <div class="card how">
+      <div class="demo" id="demo">
+
+          <video
+              id="demoVideo"
+              src="/web/videos/how-it-works.mp4"
+              poster="/web/img/scene.png"
+              preload="metadata"
+              controls
+              playsinline>
+          </video>
+
+      </div>
+      <div class="workflow-explanation">
+
+          <div class="workflow-step">
+
+              <span class="workflow-number">01</span>
+
+              <div>
+                  <h3>Video and Image Acquisition</h3>
+
+                  <p>
+                      Underwater footage is obtained from a
+                      camera or uploaded video. OpenCV extracts
+                      individual frames and prepares them for
+                      real-time processing.
+                  </p>
+              </div>
+
+          </div>
+
+
+          <div class="workflow-step">
+
+              <span class="workflow-number">02</span>
+
+              <div>
+                  <h3>Underwater Image Enhancement</h3>
+
+                  <p>
+                      Red channel compensation, color balancing,
+                      CLAHE and gamma correction improve the
+                      visibility of underwater imagery.
+                      Optional Rust acceleration supports
+                      selected enhancement operations.
+                  </p>
+              </div>
+
+          </div>
+
+
+          <div class="workflow-step">
+
+              <span class="workflow-number">03</span>
+
+              <div>
+                  <h3>Real-Time Object Detection</h3>
+
+                  <p>
+                      The YOLO detection model processes video
+                      frames and identifies potential objects
+                      of interest. Predictions are grouped into
+                      Trash, Bio and Submersible Gear categories.
+                  </p>
+              </div>
+
+          </div>
+
+
+          <div class="workflow-step">
+
+              <span class="workflow-number">04</span>
+
+              <div>
+                  <h3>Live Streaming and Telemetry</h3>
+
+                  <p>
+                      FastAPI streams processed video through
+                      an MJPEG endpoint and provides real-time
+                      processing statistics, detection counts
+                      and configurable enhancement settings.
+                  </p>
+              </div>
+
+          </div>
+
+
+          <div class="workflow-step">
+
+              <span class="workflow-number">05</span>
+
+              <div>
+                  <h3>Image Quality Assessment</h3>
+
+                  <p>
+                      Offline image enhancement supports
+                      before-and-after comparison using UIQM,
+                      UCIQE, PSNR and SSIM to evaluate image
+                      characteristics and changes relative
+                      to the original image.
+                  </p>
+              </div>
+
+          </div>
+
+
+          <div class="workflow-step">
+
+              <span class="workflow-number">06</span>
+
+              <div>
+                  <h3>Persistent Media Storage</h3>
+
+                  <p>
+                      Enhanced images, captured frames and
+                      recorded videos can be saved locally.
+                      SQLite stores their metadata and
+                      available quality metrics for future
+                      retrieval and export.
+                  </p>
+              </div>
+
+          </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · Database -->
+  <section aria-labelledby="h-db">
+    <div class="section-head"><h2 id="h-db">4 · Saved records</h2><p class="muted small">Review saved enhancement and detection records. Persistent storage is not configured yet. Records are stored locally using SQLite.</p></div>
+    <div class="card">
+      <header class="card-head"><span class="tile"><svg class="ic"><use href="#i-db"/></svg></span><h3>Saved records</h3></header>
+      <div class="toolbar">
+        <label class="search"><svg class="ic ic-sm"><use href="#i-search"/></svg><input id="dbSearch" type="search" placeholder="Search records…" aria-label="Search records"></label>
+        <select id="fEnh" aria-label="Enhancement model"><option value="">Enhancement: All</option><option value="CLAHE">CLAHE</option></select>
+        <select id="fDet" aria-label="Detection model"><option value="">Detection: All</option><option value="YOLOv8n">YOLOv8n</option></select>
+        <select id="fObj" aria-label="Object category"><option value="">Objects: All</option><option value="Trash">Trash</option><option value="Bio">Bio</option><option value="Submersible Gear">Submersible Gear</option></select>
+        <span class="spacer"></span>
+        <button class="btn btn-secondary" id="exportCsv" type="button">Export CSV</button>
+        <button class="btn btn-secondary" id="exportPdf" type="button">Export PDF</button>
+      </div>
+      <div class="table-wrap">
+        <table class="table table-db"><thead>
+            <tr>
+                <th>ID</th>
+                <th>Source</th>
+                <th>Enhancement model</th>
+                <th>Detection model</th>
+                <th>Objects detected</th>
+                <th>Saved at</th>
+                <th>Actions</th>
+            </tr>
+          </thead><tbody id="dbBody"></tbody>
+        </table>
+      </div>
+      <div class="row-between"><span class="muted small" id="dbCount"></span><nav class="pager" id="pager" aria-label="Pagination"></nav></div>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/web/js/script.js"></script>
 </body>
 </html>

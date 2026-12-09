@@ -26,3 +26,10 @@ target/
 
 # Logs
 *.log
+# Runtime database and saved media
+storage/
+
+# SQLite runtime files
+*.db-wal
+*.db-shm
+*.db-journal
