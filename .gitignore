@@ -1,0 +1,35 @@
+# Python virtual environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# YOLO local configuration
+.yolo/
+
+# Environment variables
+.env
+.env.local
+
+# Node.js
+node_modules/
+dist/
+
+# Rust build files
+target/
+
+# IDE configuration
+.vscode/
+
+# Logs
+*.log
+# Runtime database and saved media
+storage/
+
+# SQLite runtime files
+*.db-wal
+*.db-shm
+*.db-journal
